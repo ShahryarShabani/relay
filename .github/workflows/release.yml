@@ -45,6 +45,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: relay-release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   version:
     name: Resolve version
