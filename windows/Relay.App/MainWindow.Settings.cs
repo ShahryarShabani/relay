@@ -604,7 +604,7 @@ public sealed partial class MainWindow
     private bool MayBeInUse => _controller.StateName is "Connected" or "Preparing" or "Advertising";
 
     /// <summary>The cable starts a new connection, and there can be only one.</summary>
-    private bool CanConnect => !MayBeInUse && !_connecting && !MustUndoFirst;
+    private bool CanConnect => !_tvOpen && !MayBeInUse && !_connecting && !MustUndoFirst;
 
     /// <summary>This PC's proxy still points at the phone. Another connection would leave it there for good.</summary>
     private bool MustUndoFirst => _controller.ErrorCode == "ERR_ROLLBACK_INCOMPLETE";

@@ -530,6 +530,8 @@ class SharingService : Service() {
         // WgConfig.serverConfig is IPv4 only; this adds IPv6 to the QR's peer. If
         // it does not take, the QR must not promise IPv6 either.
         qrHasIpv6 = forwarder.addPeer(keys.clientPublicKey, pool.initialAllocation.allowedIpsForServer)
+        val (tvPrivate, tvPublic) = WgKeys.generateClientPair()
+        tvPeer = if (forwarder.addPeer(tvPublic, TV_ADDRESS)) keys.serverPublicKey to tvPrivate else null
         endpointSettings.apply(forwarder, host, force = true)
         routes.note("Route chosen", route)
         wgKeys = keys
@@ -1242,6 +1244,7 @@ class SharingService : Service() {
         adbTransportOnly = false
         ConnectionRepository.setTelemetry(ConnectionRepository.LiveTelemetry())
         runCatching { wgForwarder?.stop() }
+        tvPeer = null
         wgKeys = null
         peerPool = null
         endpointSettings.forget()
@@ -1251,6 +1254,27 @@ class SharingService : Service() {
     }
 
     companion object {
+        private const val TV_ADDRESS = "10.13.38.2/32" // outside PeerPool's allocation range
+        @Volatile private var tvPeer: Pair<String, String>? = null
+
+        internal fun tvProfile(payload: QrPayload): String? {
+            val (server, client) = tvPeer ?: return null
+            if (server != payload.wg?.serverPublicKey || payload.transport == QrPayload.TRANSPORT_ADB ||
+                payload.host.startsWith("127.")) return null
+            return """
+                [Interface]
+                PrivateKey = $client
+                Address = $TV_ADDRESS
+                DNS = 10.13.37.1
+
+                [Peer]
+                PublicKey = $server
+                Endpoint = ${payload.host}:${payload.port}
+                AllowedIPs = 0.0.0.0/0
+                PersistentKeepalive = 25
+            """.trimIndent() + "\n"
+        }
+
         const val ACTION_START = "io.relay.app.action.START"
         const val ACTION_START_WIFI_DIRECT = "io.relay.app.action.START_WIFI_DIRECT"
         const val ACTION_START_ADB = "io.relay.app.action.START_ADB"

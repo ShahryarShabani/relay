@@ -51,6 +51,7 @@ import (
 
 	"github.com/Mahdi-mortazavi/relay/wg/internal/phoneline"
 	"github.com/Mahdi-mortazavi/relay/wg/internal/tcpbridge"
+	"github.com/Mahdi-mortazavi/relay/wg/internal/tvhost"
 )
 
 const (
@@ -137,6 +138,17 @@ type runConfig struct {
 }
 
 func main() {
+	if len(os.Args) == 2 && os.Args[1] == "-share-tv" {
+		// wireguard-go logs to os.Stdout. Reserve the original pipe for
+		// the single readiness message that the app reads.
+		ready := os.Stdout
+		os.Stdout = os.Stderr
+		if err := tvhost.Run(os.Stdin, ready, 51820); err != nil {
+			fmt.Fprintln(os.Stderr, "relaywg-client: could not share this PC")
+			os.Exit(1)
+		}
+		return
+	}
 	if handled, err := runServiceCommand(os.Args[1:]); handled {
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "relaywg-client: %v\n", err)

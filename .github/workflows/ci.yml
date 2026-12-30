@@ -276,6 +276,18 @@ jobs:
       - name: Run unit tests
         run: dotnet test windows/Relay.App.Tests/Relay.App.Tests.csproj -c Release
 
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.25'
+          cache-dependency-path: wg/go.sum
+
+      - name: Include the TV sharing helper beside the debug app
+        shell: pwsh
+        run: |
+          $app = Get-ChildItem windows/Relay.App/bin/x64/Release -Recurse -Filter Relay.App.exe | Select-Object -First 1
+          if (!$app) { throw 'Relay.App.exe was not built' }
+          go -C wg build -o (Join-Path $app.DirectoryName 'relaywg-client.exe') ./cmd/relaywg-client
+
       - name: Upload debug build
         uses: actions/upload-artifact@v7
         with:

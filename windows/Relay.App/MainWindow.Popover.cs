@@ -133,7 +133,7 @@ public sealed partial class MainWindow
             if (_presenter?.State == OverlappedPresenterState.Minimized) return;
 
             if (e.WindowActivationState == WindowActivationState.Deactivated
-                && _mode == InputMode.None
+                && !_tvOpen && _mode == InputMode.None
                 // What is typed on a page of Settings would be lost.
                 && _page is null
                 && _controller.StateName == "Idle"
@@ -376,6 +376,7 @@ public sealed partial class MainWindow
         }
         var target = _visiblePanel switch
         {
+            _ when ReferenceEquals(_visiblePanel, TvPanel) => TvSave.IsEnabled ? (Control)TvSave : TvStop,
             _ when ReferenceEquals(_visiblePanel, CodePanel) => (Control)CodeBox,
             _ when ReferenceEquals(_visiblePanel, ConnectedPanel) => DisconnectButton,
             _ when ReferenceEquals(_visiblePanel, ErrorPanel) =>

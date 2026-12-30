@@ -441,4 +441,7 @@
     <string name="windows_run">صفحه‌ای که روی رایانه باز می‌شود راه نصب را می‌گوید. بعد رله را آنجا باز و این گوشی را انتخاب کنید.</string>
     <string name="windows_careful">این کار را با هات‌اسپات خودتان یا وای‌فای مطمئن انجام دهید. در شبکهٔ غریبه ممکن است کسی فایل را در راه عوض کند.</string>
     <string name="windows_delete">از این گوشی پاکش کن</string>
+    <string name="tv_profile_save">ذخیرهٔ wg0.conf برای تلویزیون</string>
+    <string name="tv_profile_saved">ذخیره شد. برای این نشست، فایل wg0.conf را در تلویزیون وارد کنید.</string>
+    <string name="tv_profile_failed">ذخیرهٔ فایل تلویزیون ممکن نشد. اشتراک‌گذاری را بررسی و دوباره تلاش کنید.</string>
 </resources>

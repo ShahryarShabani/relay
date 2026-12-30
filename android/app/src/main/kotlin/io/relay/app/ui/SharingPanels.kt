@@ -1,5 +1,14 @@
 package io.relay.app.ui
 
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.rememberCoroutineScope
+import io.relay.app.service.SharingService
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import android.os.SystemClock
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
@@ -171,6 +180,49 @@ internal fun Waiting(
     if (overUsb) Lede(stringResource(R.string.usb_carrying))
     WaysIn(state.payload, state.typedCode, state.shortCode, state.reconnecting, telemetry, vpnHelp, blockSaid)
     noRelayThere()
+}
+
+@Composable
+internal fun TvExport(state: ConnectionState) {
+    val payload = when (state) {
+        is ConnectionState.Advertising -> state.payload
+        is ConnectionState.Connected -> state.payload
+        else -> null
+    }
+    var requestedServer by rememberSaveable { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+        if (uri != null) scope.launch {
+            val saved = withContext(Dispatchers.IO) {
+                val current = when (val live = ConnectionRepository.state.value) {
+                    is ConnectionState.Advertising -> live.payload.takeUnless { live.reconnecting }
+                    is ConnectionState.Connected -> live.payload.takeUnless { live.reconnecting }
+                    else -> null
+                } ?: return@withContext false
+                if (requestedServer != current.wg?.serverPublicKey) return@withContext false
+                val profile = SharingService.tvProfile(current) ?: return@withContext false
+                runCatching {
+                    requireNotNull(context.contentResolver.openOutputStream(uri, "wt")).use {
+                        it.write(profile.toByteArray(Charsets.UTF_8))
+                    }
+                }.isSuccess
+            }
+            Toast.makeText(context, if (saved) R.string.tv_profile_saved else R.string.tv_profile_failed, Toast.LENGTH_LONG).show()
+        }
+    }
+    if (payload == null || payload.transport == QrPayload.TRANSPORT_ADB) return
+    val reconnecting = when (state) {
+        is ConnectionState.Advertising -> state.reconnecting
+        is ConnectionState.Connected -> state.reconnecting
+        else -> false
+    }
+    TextButton(onClick = {
+        requestedServer = payload.wg?.serverPublicKey
+        save.launch("wg0.conf")
+    }, enabled = !reconnecting) {
+        Text(stringResource(R.string.tv_profile_save))
+    }
 }
 
 /** Everything but the two digits that lets a PC in, and what may keep it out. */
