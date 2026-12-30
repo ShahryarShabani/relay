@@ -154,6 +154,7 @@ internal fun HomeScreen(
                                 ) { pages.open(Page.CONNECTION) }
                             }
                         }
+                        TvExport(state)
                     }
                     Spacer(Modifier.weight(1f))
                     if (moves) Column(Modifier.padding(start = 24.dp, end = 24.dp, bottom = 24.dp)) { action() }

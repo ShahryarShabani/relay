@@ -108,6 +108,10 @@ public sealed partial class MainWindow : Window
 
     private void ApplyStrings()
     {
+        TvStart.Content = RowContent(Strings.Get("TvStart"));
+        TvHeading.Text = Strings.Get("TvStart");
+        TvNetwork.Header = Strings.Get("TvNetwork");
+        TvSave.Content = Strings.Get("TvSave");
         Title = Strings.Get("AppName");
         Root.FlowDirection = Strings.IsPersian ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         TitleText.Text = Strings.Get("AppName");
@@ -213,12 +217,13 @@ public sealed partial class MainWindow : Window
         // then cannot find again.
         if (_presenter is not null)
         {
-            var transient = state != "Connected";
+            var transient = !_tvOpen && state != "Connected";
             if (_presenter.IsAlwaysOnTop != transient) _presenter.IsAlwaysOnTop = transient;
         }
 
         ShowOnly(
-            error is not null ? ErrorPanel
+            _tvOpen ? TvPanel
+            : error is not null ? ErrorPanel
             : state == "Connected" ? ConnectedPanel
             : state is "Preparing" or "Advertising" ? BusyPanel
             : _mode switch
@@ -238,7 +243,8 @@ public sealed partial class MainWindow : Window
         if (state == "Connected") StartStats(); else StopStats();
 
         var word = Strings.Get(
-            error is not null ? "StatusError"
+            _tvOpen && _tvKeys != null ? "TvSharing"
+            : error is not null ? "StatusError"
             : reconnecting ? "Reconnecting"
             : _mode == InputMode.Pairing || _controller.TryingCable ? "StatusConnecting"
             : state switch
@@ -262,9 +268,10 @@ public sealed partial class MainWindow : Window
         BusyDetailText.Text = Strings.Format(_busy.Detail, Environment.MachineName);
         if (error is not null) ApplyError(error);
 
+        if (_tvOpen) RenderTv();
         ShowSpan();
         // The camera takes the Span's place: there is no room for both.
-        Stage.Visibility = Show(!ReferenceEquals(_visiblePanel, ScanPanel));
+        Stage.Visibility = Show(!_tvOpen && !ReferenceEquals(_visiblePanel, ScanPanel));
         Footer.Visibility = Show(_page is null && ReferenceEquals(_visiblePanel, ConnectedPanel));
         RefreshPage();
         ResizeToContent();
@@ -335,7 +342,7 @@ public sealed partial class MainWindow : Window
     }
 
     private FrameworkElement[] AllPanels => new FrameworkElement[]
-        { IdlePanel, ScanPanel, CodePanel, BusyPanel, ConnectedPanel, ErrorPanel };
+        { IdlePanel, TvPanel, ScanPanel, CodePanel, BusyPanel, ConnectedPanel, ErrorPanel };
 
     /// <summary>
     /// Errors get a name and a next step, not one block of prose. The primary

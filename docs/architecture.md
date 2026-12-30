@@ -24,6 +24,18 @@ configured by hand, and nothing runs anywhere but on those two devices.
              Internet
 ```
 
+## Sharing with a TV
+
+On Android, start sharing over the LAN and choose **Save wg0.conf for TV**.
+On Windows, choose **Share this PC with a TV**, select the PC address on the TV’s
+network, and save **wg0.conf**. The Windows host uses the PC’s connection and
+runs independently of the phone. If Windows Firewall prompts, allow the helper
+on your trusted private network.
+
+Import the file in the TV’s WireGuard client and start the tunnel. A fresh
+session requires a fresh file. The profile routes IPv4 and contains a private
+key. Use a trusted local transfer method. See [ADR-0025](adr/0025-wireguard-profile-sharing.md).
+
 ## The problems Relay fixes by design
 
 | # | Problem in existing tools | Relay's answer |

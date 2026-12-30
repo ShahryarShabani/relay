@@ -525,7 +525,7 @@ public sealed partial class MainWindow
     /// </summary>
     private async void HelpBlockedPhone()
     {
-        if (!_shown || _connecting || _controller.StateName != "Idle") return;
+        if (_tvOpen || !_shown || _connecting || _controller.StateName != "Idle") return;
         if (_discovery.Devices.FirstOrDefault(d => d.RepliesBlocked && d.Name is { Length: > 0 } && !_helpOffered.Contains(d.Code)) is not { } phone) return;
         _helpOffered.Add(phone.Code); // first: asking can take the person a minute
         try

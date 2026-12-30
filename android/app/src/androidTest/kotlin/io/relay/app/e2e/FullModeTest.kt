@@ -78,6 +78,14 @@ class FullModeTest {
         assertEquals(WgConfig.CLIENT_ALLOWED_IPS_DUAL, wg.allowedIps)
         assertEquals(payload.port, wg.endpointPort)
 
+        val tv = requireNotNull(SharingService.tvProfile(payload))
+        assertTrue("TV endpoint", "Endpoint = ${payload.host}:${payload.port}\n" in tv)
+        assertTrue("dedicated TV address", "Address = 10.13.38.2/32\n" in tv)
+        assertTrue("host identity", "PublicKey = ${wg.serverPublicKey}\n" in tv)
+        val privateKey = tv.lineSequence().single { it.startsWith("PrivateKey = ") }.substringAfter(" = ")
+        assertTrue("the TV needs its own key", privateKey != wg.clientPrivateKey && WgConfig.toHex(privateKey).length == 64)
+        assertTrue("cable endpoints cannot be imported", SharingService.tvProfile(payload.copy(transport = QrPayload.TRANSPORT_ADB)) == null)
+
         DeviceEvidence.note("Full Mode advertising ${payload.host}:${payload.port}")
         DeviceEvidence.screenshot("full-mode-advertising")
 
@@ -91,6 +99,7 @@ class FullModeTest {
 
         SharingService.stop(context)
         awaitState<ConnectionState.Idle>()
+        assertTrue("expired TV profile", SharingService.tvProfile(payload) == null)
 
         // And released again. A port still held after Stop means the next
         // session cannot bind it, which is how "Full Mode stopped working after

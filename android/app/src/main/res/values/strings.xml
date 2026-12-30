@@ -444,4 +444,7 @@
     <string name="windows_run">The page on the PC says how. After that, open Relay there and pick this phone.</string>
     <string name="windows_careful">Do this on your own hotspot or a Wi‑Fi you trust: on a stranger’s network somebody could swap the file on its way.</string>
     <string name="windows_delete">Delete it from this phone</string>
+    <string name="tv_profile_save">Save wg0.conf for TV</string>
+    <string name="tv_profile_saved">Saved. Import wg0.conf on your TV for this sharing session.</string>
+    <string name="tv_profile_failed">Could not save the TV profile. Check sharing and try again.</string>
 </resources>

@@ -27,3 +27,4 @@ Short, immutable records of significant decisions. New decision → new numbered
 | [0022](0022-permission-once.md) | Administrator permission once, for who asks for it | Accepted |
 | [0023](0023-check-the-connection.md) | "Check the connection", and asking the internet when the person says so | Accepted |
 | [0024](0024-windows-installer-from-the-phone.md) | Relay for Windows, from the phone | Accepted |
+| [0025](0025-wireguard-profile-sharing.md) | Local WireGuard profiles and Windows hosting | Accepted |

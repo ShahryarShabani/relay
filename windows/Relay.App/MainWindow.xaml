@@ -92,8 +92,18 @@
                             <Border x:Name="ScanRule" Style="{StaticResource Rule}" />
                             <Button x:Name="EnterCodeButton" Style="{StaticResource RowButton}" Click="OnEnterCodeClick" />
                             <Border Style="{StaticResource Rule}" />
+                            <Button x:Name="TvStart" Style="{StaticResource RowButton}" Click="OnTvStart" />
+                            <Border Style="{StaticResource Rule}" />
                             <Button x:Name="ConnectAdbButton" Style="{StaticResource RowButton}" Click="OnConnectAdbClick" />
                         </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel x:Name="TvPanel" Spacing="12" Visibility="Collapsed">
+                        <TextBlock x:Name="TvHeading" Style="{StaticResource TitleText}" />
+                        <TextBlock x:Name="TvMessage" Style="{StaticResource BodyText}" AutomationProperties.LiveSetting="Polite" />
+                        <ComboBox x:Name="TvNetwork" HorizontalAlignment="Stretch" />
+                        <Button x:Name="TvSave" Style="{StaticResource FilledButton}" Click="OnTvSave" />
+                        <Button x:Name="TvStop" Style="{StaticResource OutlinedButton}" Click="OnTvStop" />
                     </StackPanel>
 
                     <!-- Scanning. The camera takes the Span's place. -->

@@ -51,6 +51,17 @@ public static class Strings
 
     private static readonly Dictionary<string, string> En = new()
     {
+        ["TvStart"] = "Share this PC with a TV",
+        ["TvNetwork"] = "PC address on the TV’s network",
+        ["TvSave"] = "Save wg0.conf",
+        ["TvStop"] = "Stop sharing",
+        ["TvSharing"] = "Sharing",
+        ["TvStarting"] = "Starting the WireGuard endpoint…",
+        ["TvReady"] = "Choose the network your TV uses and save the profile. Import it in WireGuard on your TV.",
+        ["TvStartFailed"] = "Sharing could not start or was interrupted. Check your network and that UDP port 51820 is available, then try again.",
+        ["TvNoNetwork"] = "Connect this PC and the TV to the same Wi-Fi or Ethernet network, then try again.",
+        ["TvSaved"] = "Profile saved. Import it on the TV. Starting a new sharing session requires a fresh file.",
+        ["TvSaveFailed"] = "Could not save the profile. Choose a writable location and try again.",
         ["AppName"] = "Relay",
         ["StatusIdle"] = "Not connected",
         ["StatusConnecting"] = "Connecting…",
@@ -354,6 +365,17 @@ public static class Strings
 
     private static readonly Dictionary<string, string> Fa = new()
     {
+        ["TvStart"] = "اشتراک‌گذاری اتصال این رایانه با تلویزیون",
+        ["TvNetwork"] = "نشانی رایانه در شبکهٔ تلویزیون",
+        ["TvSave"] = "ذخیرهٔ wg0.conf",
+        ["TvStop"] = "توقف اشتراک‌گذاری",
+        ["TvSharing"] = "در حال اشتراک‌گذاری",
+        ["TvStarting"] = "در حال راه‌اندازی WireGuard…",
+        ["TvReady"] = "شبکهٔ تلویزیون را انتخاب و فایل را ذخیره کنید. فایل را در WireGuard تلویزیون وارد کنید.",
+        ["TvStartFailed"] = "اشتراک‌گذاری شروع نشد یا متوقف شد. شبکه و آزاد بودن درگاه UDP شمارهٔ 51820 را بررسی و دوباره تلاش کنید.",
+        ["TvNoNetwork"] = "رایانه و تلویزیون را به یک شبکهٔ وای‌فای یا اترنت وصل کنید و دوباره تلاش کنید.",
+        ["TvSaved"] = "فایل ذخیره شد. آن را در تلویزیون وارد کنید. با شروع نشست بعدی به فایل تازه‌ای نیاز دارید.",
+        ["TvSaveFailed"] = "فایل ذخیره نشد. محل دیگری انتخاب و دوباره تلاش کنید.",
         ["AppName"] = "رله",
         ["StatusIdle"] = "متصل نیست",
         ["StatusConnecting"] = "در حال اتصال…",

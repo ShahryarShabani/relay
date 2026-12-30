@@ -178,7 +178,7 @@ jobs:
           # log of a red run instead of leaving it to be scrolled out of the UI.
           $evidence = Join-Path $env:GITHUB_WORKSPACE 'e2e-out'
           New-Item -ItemType Directory -Force -Path $evidence | Out-Null
-          $output = go test -count=1 -v -timeout 15m ./cmd/relaywg-client 2>&1 |
+          $output = go test -count=1 -v -timeout 15m -p 1 ./cmd/relaywg-client ./internal/tvhost 2>&1 |
             Tee-Object -FilePath (Join-Path $evidence 'relaywg-client-test.log') |
             ForEach-Object { Write-Host $_; $_ }
           if ($LASTEXITCODE -ne 0) { Write-Error "the Full Mode client tests failed" }
@@ -204,6 +204,7 @@ jobs:
             'TestTheServiceBelongsToAPersonAndNotAGroup',         # nobody else may start the tunnel without being asked
             'TestTheServiceIsInstalledForOnePersonAndRemoved',    # what runs is a copy only an administrator can change
             'TestOnlyAPhoneOnALocalNetworkIsNearby',              # and it goes to a phone, not to a server
+            'TestStandaloneTVSharing',                            # no phone, real TV peer and forwarded traffic
             'TestALineReachesTheAppWhileTheClientWaitsForACommand' # PEER-LOST is not held back by the pending read
           )
           # The endpoint's own reliability shapes run in the CI workflow; these

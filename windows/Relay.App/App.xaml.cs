@@ -244,7 +244,7 @@ public partial class App : Application
         {
         _updates = new UpdateService(
             AppVersion.Current,
-            () => AppController.Instance.StateName,
+            () => _window?.TvSessionOpen == true ? "Advertising" : AppController.Instance.StateName,
             (notice, version) =>
             {
                 var message = notice switch
@@ -395,6 +395,11 @@ public partial class App : Application
 
     private async Task DisconnectFromTrayAsync()
     {
+        if (_window?.TvSessionOpen == true)
+        {
+            _window.StopTvSharing();
+            return;
+        }
         if (!await DisconnectWithTimeoutAsync())
         {
             // Say so rather than leaving a menu click that visibly did nothing.
